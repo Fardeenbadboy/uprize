@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency Website Demos — 4 Design Directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Inter', system-ui, sans-serif; background: #0e0f11; color: #f5f5f7; overflow: hidden; }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+
+    /* Top Control Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #16181d;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      padding: 4px;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    .tab.active { background: #ffffff; color: #111; font-weight: 600; }
+    .tab .badge {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: #0f5c4a;
+      color: #fff;
+      vertical-align: middle;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .view-toggle {
+      display: flex;
+      background: rgba(255,255,255,0.06);
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .view-btn.active { background: rgba(255,255,255,0.16); color: #fff; }
+    .open-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e5e7eb;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.14);
+      transition: background 0.15s ease;
+    }
+    .open-link:hover { background: rgba(255,255,255,0.08); }
+
+    /* Context Strip */
+    .note-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 7px 18px;
+      background: #121418;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      color: rgba(255,255,255,0.78);
+      flex-shrink: 0;
+    }
+    .note-strip strong { color: #fff; }
+    .note-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .note-pill {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      background: rgba(255,255,255,0.08);
+      color: #d1d5db;
+    }
+
+    /* Stage / Preview Frame */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(16,185,129,0.08), transparent 40%),
+        #0a0b0d;
+      overflow: hidden;
+      padding: 0;
+      transition: padding 0.25s ease;
+    }
+    .stage.mobile-mode { padding: 18px; }
+    .frame-wrap {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      transition: width 0.28s ease, height 0.28s ease, border-radius 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+    .stage.mobile-mode .frame-wrap {
+      width: 390px;
+      height: min(812px, 100%);
+      border-radius: 34px;
+      border: 8px solid #262930;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    @media (max-width: 820px) {
+      .note-pills { display: none; }
+      .view-toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Design Demo Lab · Reference: blankmedia.in</span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Design demos">
+        <button class="tab active" data-demo="editorial" role="tab" aria-selected="true">
+          1. Editorial Showroom <span class="badge">Best</span>
+        </button>
+        <button class="tab" data-demo="dark" role="tab" aria-selected="false">
+          2. Upgraded Dark
+        </button>
+        <button class="tab" data-demo="bento" role="tab" aria-selected="false">
+          3. Visual Bento
+        </button>
+        <button class="tab" data-demo="dual" role="tab" aria-selected="false">
+          4. Dual-Track Split
+        </button>
+      </nav>
+
+      <div class="controls">
+        <div class="view-toggle" role="group" aria-label="Viewport size">
+          <button class="view-btn active" data-view="desktop">Desktop</button>
+          <button class="view-btn" data-view="mobile">Mobile</button>
+        </div>
+        <a id="openLink" class="open-link" href="./demo-1-editorial.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+      </div>
+    </header>
+
+    <div class="note-strip">
+      <div id="noteText">
+        <strong>1. Editorial Showroom:</strong> Bright, welcoming luxury magazine layout. Shop owners immediately see photos &amp; WhatsApp; big brands see polish &amp; proof.
+      </div>
+      <div class="note-pills" id="notePills">
+        <span class="note-pill">Light Theme</span>
+        <span class="note-pill">Easy on Outdoor Phones</span>
+        <span class="note-pill">11 Services + 6 Categories</span>
+      </div>
+    </div>
+
+    <main class="stage" id="stage">
+      <div class="frame-wrap">
+        <iframe id="previewFrame" src="./demo-1-editorial.html" title="Agency design demo preview"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const demos = {
+      editorial: {
+        file: './demo-1-editorial.html',
+        text: '<strong>1. Editorial Showroom:</strong> Bright, welcoming luxury magazine layout. Shop owners immediately see photos & WhatsApp; big brands see polish & proof.',
+        pills: ['Light Theme', 'Easy on Outdoor Phones', 'Best All-Rounder']
+      },
+      dark: {
+        file: './demo-2-dark.html',
+        text: '<strong>2. Upgraded Dark (Blank Media+):</strong> Keeps Blank Media’s iconic 5-slide dark luxury mood, but adds vivid photos, all 11 services & Call/WhatsApp on the homepage.',
+        pills: ['Dark Gallery', '5-Slide Hero Kept', 'High-Budget Feel']
+      },
+      bento: {
+        file: './demo-3-bento.html',
+        text: '<strong>3. Visual Bento Dashboard:</strong> Modular iPhone-style tiles. Zero reading required — instant icons, numbers, photos, and tap-to-open service sheets.',
+        pills: ['Tile Grid', 'Zero Jargon', 'Fastest to Scan']
+      },
+      dual: {
+        file: './demo-4-dual.html',
+        text: '<strong>4. Dual-Track Split:</strong> Lets visitors pick “Small Shop / Local Business” or “Big Brand / Company” right under the hero so nobody feels out of place.',
+        pills: ['Interactive Split', 'Monochrome + Color', 'Built for Both Markets']
+      }
+    };
+
+    const tabs = document.querySelectorAll('.tab');
+    const frame = document.getElementById('previewFrame');
+    const openLink = document.getElementById('openLink');
+    const noteText = document.getElementById('noteText');
+    const notePills = document.getElementById('notePills');
+    const stage = document.getElementById('stage');
+    const viewBtns = document.querySelectorAll('.view-btn');
+
+    function selectDemo(key) {
+      const cfg = demos[key];
+      if (!cfg) return;
+      tabs.forEach(t => {
+        const active = t.dataset.demo === key;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      frame.src = cfg.file;
+      openLink.href = cfg.file;
+      noteText.innerHTML = cfg.text;
+      notePills.innerHTML = cfg.pills.map(p => `<span class="note-pill">${p}</span>`).join('');
+      history.replaceState(null, '', '#' + key);
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => selectDemo(t.dataset.demo)));
+    viewBtns.forEach(b => b.addEventListener('click', () => {
+      viewBtns.forEach(x => x.classList.toggle('active', x === b));
+      stage.classList.toggle('mobile-mode', b.dataset.view === 'mobile');
+    }));
+
+    const initial = location.hash.replace('#', '');
+    if (demos[initial]) selectDemo(initial);
+  </script>
+</body>
+</html>

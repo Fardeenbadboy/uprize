@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPRIZE — Simple Marketing for Shops &amp; Brands | uprize.in</title>
+  <meta name="description" content="Uprize (uprize.in) helps small shops and big brands get more customers with photos, reels, ads, logos, websites and 3D videos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./uprize.css" />
+</head>
+<body>
+  <div class="scroll-line" id="scrollLine"></div>
+
+  <header class="header" id="siteHeader">
+    <div class="container nav">
+      <a href="#top" class="brand-logo"><span class="brand-dot"></span><span>UPRIZE</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#studio">Tools</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Message Us</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+    <a href="#studio">Tools</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow" id="heroKicker">FOR SMALL SHOPS &amp; BIG BRANDS</span>
+            <h1 id="heroTitle">We help your business<br />get more <em>customers</em>.</h1>
+            <p class="hero-sub" id="heroPlain">Photos, reels, ads, logos and websites — all in simple language, all in one place.</p>
+            <div class="hero-actions">
+              <a class="btn btn-wa" id="heroWa" href="https://wa.me/919699121225" target="_blank" rel="noopener">WhatsApp Us</a>
+              <a class="btn btn-primary" href="#work">See Our Work</a>
+              <a class="btn btn-text" href="tel:+919699121225" id="heroCall">Call Us</a>
+            </div>
+            <div class="hero-pager">
+              <span id="slideNum">01 / 05</span>
+              <div class="pager-bar"><div class="pager-fill" id="pagerFill"></div></div>
+              <button class="pager-btn" id="prevSlide" type="button">Prev</button>
+              <button class="pager-btn" id="nextSlide" type="button">Next</button>
+            </div>
+          </div>
+
+          <div class="hero-stage" id="hero3d" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pillars-band">
+      <div class="container pillars-grid reveal" id="pillarsGrid"></div>
+    </div>
+
+    <section class="block" id="studio">
+      <div class="container studio-grid reveal">
+        <div>
+          <span class="kicker">What We Use</span>
+          <h2 class="sec-title">How we help<br />you <em>grow</em>.</h2>
+          <div class="tab-line" id="toolTabs" style="margin-top:34px"></div>
+          <div class="studio-desc">
+            <h3 id="toolTitle">Ads &amp; Google Search</h3>
+            <p id="toolSimple">We show your shop to nearby buyers on Instagram and Google — so more people call, visit and buy.</p>
+          </div>
+        </div>
+
+        <div class="studio-stage" id="tools3dStage" aria-label="Interactive 3D marketing object">
+          <span class="drag-label">Drag to spin</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="kicker">Sample Styles</span>
+            <h2 class="sec-title">Styles we can make<br />for <em>you</em>.</h2>
+          </div>
+          <div class="tab-line" id="workTabs">
+            <button class="tab-item active" data-cat="All" type="button">All</button>
+            <button class="tab-item" data-cat="Instagram Posts" type="button">Instagram Posts</button>
+            <button class="tab-item" data-cat="Full Shoot" type="button">Full Shoot</button>
+          </div>
+        </div>
+        <div class="gallery-grid reveal" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="services">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="kicker">Services</span>
+            <h2 class="sec-title">Everything your<br />business <em>needs</em>.</h2>
+          </div>
+          <div class="tab-line" id="audTabs">
+            <button class="tab-item active" data-aud="all" type="button">All</button>
+            <button class="tab-item" data-aud="small" type="button">Small Shop</button>
+            <button class="tab-item" data-aud="brand" type="button">Big Brand</button>
+          </div>
+        </div>
+        <div class="svc-list reveal" id="svcList"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="kicker">Simple Steps</span>
+            <h2 class="sec-title">How to <em>start</em>.</h2>
+          </div>
+        </div>
+        <div class="steps-grid reveal" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="contact" style="border-bottom:0">
+      <div class="container contact-grid reveal">
+        <div>
+          <span class="kicker">Contact Us</span>
+          <h2 class="sec-title">Let’s talk on<br /><em>WhatsApp</em>.</h2>
+          <a href="mailto:hello@uprize.in" class="big-email" id="bigEmail">hello@uprize.in ↗</a>
+          <p class="about-note" id="missionText"></p>
+          <div class="contact-meta">
+            <div><a href="tel:+919699121225" id="phone1">+91 96991 21225</a> · <a href="tel:+919769740453" id="phone2">+91 97697 40453</a></div>
+            <div id="officeAddr"></div>
+          </div>
+        </div>
+
+        <form class="clean-form" id="contactForm">
+          <div class="field">
+            <label for="fName">Your Name</label>
+            <input id="fName" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone / WhatsApp Number</label>
+            <input id="fPhone" type="tel" placeholder="+91 98..." required />
+          </div>
+          <div class="field">
+            <label for="fMsg">What do you sell?</label>
+            <textarea id="fMsg" rows="3" placeholder="Example: Clothing shop, cafe, gym, website..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-wa" id="sendWaBtn">Send on WhatsApp</button>
+            <button type="submit" class="btn btn-primary">Call Me Back</button>
+          </div>
+          <div class="form-toast" id="formToast"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <span>© <span id="yearNow"></span> UPRIZE · uprize.in</span>
+      <div class="foot-links">
+        <a id="igLink" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a id="liLink" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:grow@uprize.in" id="careersLink">Join Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="workModal">
+    <div class="modal">
+      <div class="modal-img">
+        <img id="mImg" src="" alt="" />
+        <button class="modal-close" id="mClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <span class="kicker" id="mCat" style="margin-bottom:4px"></span>
+        <h3 id="mTitle"></h3>
+        <p id="mDesc"></p>
+        <a class="btn btn-wa" id="mWa" href="https://wa.me/919699121225" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="fab-wa" id="fabWa" href="https://wa.me/919699121225" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="./uprize-data.js" defer></script>
+  <script src="./uprize-3d.js" defer></script>
+  <script src="./uprize.js" defer></script>
+</body>
+</html>

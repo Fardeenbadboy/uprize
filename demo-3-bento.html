@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo 3 — Visual Bento Dashboard | Blank Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eff1f5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --wa: #16a34a;
+      --dark: #111827;
+      --radius: 26px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 20px; }
+
+    /* Floating Top Nav Tile */
+    .nav-tile {
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(14px);
+      border-radius: 999px; padding: 10px 14px 10px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: var(--shadow); position: sticky; top: 14px; z-index: 40;
+      margin-bottom: 18px;
+    }
+    .logo { font-weight: 800; font-size: 15px; letter-spacing: 0.08em; }
+    .nav-links { display: flex; gap: 20px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-btn {
+      background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+    }
+
+    /* Bento Grid */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-bottom: 24px; }
+    .tile {
+      background: var(--card); border-radius: var(--radius); padding: 24px;
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,0.08); }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+
+    .tile-dark { background: var(--dark); color: #fff; }
+    .tile-wa { background: var(--wa); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .tile-blue { background: var(--blue); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .tile-img { padding: 0; min-height: 220px; }
+    .tile-img .cap {
+      position: absolute; left: 16px; bottom: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      padding: 10px 14px; border-radius: 16px; font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+
+    .tag {
+      display: inline-block; font-size: 11.5px; font-weight: 700; padding: 5px 11px;
+      border-radius: 999px; background: var(--bg); color: var(--ink); margin-bottom: 14px;
+    }
+    .tile-dark .tag { background: rgba(255,255,255,0.12); color: #fff; }
+    h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; margin-bottom: 12px; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 480px; }
+    .stat-big { font-size: clamp(34px, 4vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+    .stat-lbl { font-size: 13.5px; font-weight: 600; opacity: 0.72; margin-top: 6px; }
+    .action-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .action-sub { font-size: 13.5px; opacity: 0.9; }
+
+    /* Section Label */
+    .sec-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin: 28px 0 14px; flex-wrap: wrap;
+    }
+    h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      border: 0; background: #fff; color: var(--muted); font-family: inherit;
+      font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px;
+      cursor: pointer; box-shadow: var(--shadow);
+    }
+    .pill.active { background: var(--ink); color: #fff; }
+
+    /* Service Icon Tiles */
+    .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .svc-tile {
+      background: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform 0.16s ease; display: flex; flex-direction: column; gap: 10px;
+      border: 2px solid transparent;
+    }
+    .svc-tile:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .svc-ico {
+      width: 46px; height: 46px; border-radius: 14px; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; color: var(--ink);
+    }
+    .svc-ico svg { width: 23px; height: 23px; }
+    .svc-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .svc-short { font-size: 13px; color: var(--muted); }
+    .svc-tap { font-size: 11.5px; font-weight: 700; color: var(--blue); margin-top: auto; }
+
+    /* Work Bento */
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .work-tile {
+      position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3.2;
+      box-shadow: var(--shadow);
+    }
+    .work-tile img { transition: transform 0.4s ease; }
+    .work-tile:hover img { transform: scale(1.05); }
+    .work-label {
+      position: absolute; left: 12px; right: 12px; bottom: 12px;
+      background: rgba(15,23,42,0.78); backdrop-filter: blur(8px); color: #fff;
+      padding: 10px 14px; border-radius: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .work-label strong { font-size: 15px; display: block; }
+    .work-label span { font-size: 11.5px; opacity: 0.78; }
+
+    /* Service Detail Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 90;
+      background: rgba(15,23,42,0.55); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 28px; max-width: 520px; width: 100%;
+      overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+    }
+    .modal-img { height: 220px; position: relative; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; border: 0;
+      width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.92);
+      font-weight: 800; cursor: pointer; font-size: 16px;
+    }
+    .modal-body { padding: 24px; }
+    .modal-body h3 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .modal-official { font-size: 12.5px; font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+    .modal-body p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.6; }
+    .modal-btn {
+      display: inline-flex; justify-content: center; width: 100%;
+      background: var(--wa); color: #fff; font-weight: 700; padding: 13px; border-radius: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 { grid-column: span 6; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 12px; }
+      .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 { grid-column: span 12; }
+      .svc-grid, .work-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .svc-tile { padding: 15px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .tile { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-tile">
+      <a href="#" class="logo">BLANK MEDIA</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="https://wa.me/919699121225" target="_blank" rel="noopener" class="nav-btn">WhatsApp</a>
+    </nav>
+
+    <!-- HERO BENTO -->
+    <div class="bento">
+      <div class="tile span-7">
+        <span class="tag">Zero Confusion · All-in-One Marketing</span>
+        <h1>Everything your shop or brand needs to grow.</h1>
+        <p class="lead">Tap any box below to see photos, reels, ads, websites &amp; prices — made clear for everyone.</p>
+      </div>
+      <div class="tile tile-img span-5">
+        <img src="./assets/fashion.jpg" alt="Fashion shoot" />
+        <div class="cap"><span>Fashion, Food, Products &amp; 3D</span><span>→</span></div>
+      </div>
+
+      <div class="tile tile-dark span-3">
+        <div class="stat-big">5000+</div>
+        <div class="stat-lbl">Reels &amp; Videos Created</div>
+      </div>
+      <div class="tile span-3">
+        <div class="stat-big">300+</div>
+        <div class="stat-lbl">Shops &amp; Big Brands</div>
+      </div>
+      <a href="https://wa.me/919699121225" target="_blank" rel="noopener" class="tile tile-wa span-3">
+        <div class="action-title">WhatsApp Us ↗</div>
+        <div class="action-sub">Fast reply · +91 9699121225</div>
+      </a>
+      <a href="tel:+919699121225" class="tile tile-blue span-3">
+        <div class="action-title">Call Now ↗</div>
+        <div class="action-sub">Speak directly with our team</div>
+      </a>
+    </div>
+
+    <!-- SERVICES BENTO -->
+    <div class="sec-bar" id="services">
+      <h2>What We Do (Tap any card)</h2>
+      <span style="font-size:13px; font-weight:600; color:var(--muted)">11 Services · Simple Icons</span>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+
+    <!-- WORK BENTO -->
+    <div class="sec-bar" id="work" style="margin-top:34px">
+      <h2>Our Work</h2>
+      <div class="pills" id="workPills">
+        <button class="pill active" data-cat="All">All</button>
+        <button class="pill" data-cat="Instagram Grids">Instagram Grids</button>
+        <button class="pill" data-cat="Our Work">Our Work</button>
+      </div>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+
+    <!-- STATS + ABOUT + STEPS -->
+    <div class="bento" id="about" style="margin-top:26px">
+      <div class="tile span-4">
+        <span class="tag">Step 01</span>
+        <div class="action-title">Message Us</div>
+        <p class="lead" style="font-size:14px; margin-top:6px">Share your shop or brand name on WhatsApp — zero jargon.</p>
+      </div>
+      <div class="tile span-4">
+        <span class="tag">Step 02</span>
+        <div class="action-title">We Shoot &amp; Design</div>
+        <p class="lead" style="font-size:14px; margin-top:6px">Photos, reels, ads or website crafted for your customers.</p>
+      </div>
+      <div class="tile span-4">
+        <span class="tag">Step 03</span>
+        <div class="action-title">Grow Your Sales</div>
+        <p class="lead" style="font-size:14px; margin-top:6px">More views, inquiries, walk-ins and online orders.</p>
+      </div>
+
+      <div class="tile tile-dark span-6">
+        <span class="tag">Our Mission</span>
+        <p style="font-size:15px; opacity:0.88; line-height:1.6" id="missionText"></p>
+      </div>
+      <div class="tile span-6">
+        <span class="tag">Our Vision</span>
+        <p style="font-size:15px; color:var(--muted); line-height:1.6" id="visionText"></p>
+      </div>
+    </div>
+
+    <!-- CONTACT BENTO -->
+    <div class="bento" id="contact">
+      <div class="tile span-6">
+        <span class="tag">Contact</span>
+        <h2>Ready to start?</h2>
+        <p class="lead" style="margin:8px 0 18px; font-size:15px">info@blankmedia.in · +91 9699121225 · +91 9769740453</p>
+        <p style="font-size:13.5px; color:var(--muted)" id="officeAddr"></p>
+      </div>
+      <div class="tile tile-dark span-6" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px">
+        <div class="action-title">Send a quick message</div>
+        <form id="bentoForm" style="display:grid; gap:10px">
+          <input placeholder="Your Name / Business" required style="padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; font-family:inherit" />
+          <input placeholder="Phone / WhatsApp Number" required style="padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; font-family:inherit" />
+          <button type="submit" style="border:0; background:#fff; color:#111; font-weight:800; padding:12px; border-radius:12px; cursor:pointer; font-family:inherit">Request Callback</button>
+          <span id="formToast" style="display:none; font-size:12.5px; color:#4ade80; font-weight:700">Demo mode: Callback request captured!</span>
+        </form>
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:8px">
+      BLANK MEDIA · Demo 3 (Visual Bento Dashboard) — Reference content from blankmedia.in
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="modalSimple"></h3>
+        <div class="modal-official" id="modalOfficial"></div>
+        <p id="modalFull"></p>
+        <a class="modal-btn" id="modalWa" href="https://wa.me/919699121225" target="_blank" rel="noopener">Ask about this on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./shared-data.js"></script>
+  <script>
+    const D = window.AGENCY_DATA;
+    document.getElementById('missionText').textContent = D.mission;
+    document.getElementById('visionText').textContent = D.vision;
+    document.getElementById('officeAddr').textContent = D.address;
+
+    const svcGrid = document.getElementById('svcGrid');
+    svcGrid.innerHTML = D.services.map((s, i) => `
+      <div class="svc-tile" data-idx="${i}">
+        <div class="svc-ico">${s.icon}</div>
+        <div class="svc-name">${s.simple}</div>
+        <div class="svc-short">${s.plain}</div>
+        <div class="svc-tap">See details →</div>
+      </div>
+    `).join('');
+
+    const modalBg = document.getElementById('modalBg');
+    svcGrid.querySelectorAll('.svc-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const s = D.services[Number(tile.dataset.idx)];
+        document.getElementById('modalImg').src = s.img;
+        document.getElementById('modalSimple').textContent = s.simple;
+        document.getElementById('modalOfficial').textContent = s.name;
+        document.getElementById('modalFull').textContent = s.full;
+        document.getElementById('modalWa').href = `https://wa.me/${D.whatsapp}?text=` + encodeURIComponent(`Hi, I want to know more about ${s.name}`);
+        modalBg.classList.add('open');
+      });
+    });
+    document.getElementById('modalClose').onclick = () => modalBg.classList.remove('open');
+    modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+
+    function renderWorks(cat = 'All') {
+      const list = cat === 'All' ? D.works : D.works.filter(w => w.category === cat);
+      document.getElementById('workGrid').innerHTML = list.map(w => `
+        <div class="work-tile">
+          <img src="${w.img}" alt="${w.title}" />
+          <div class="work-label">
+            <div><strong>${w.title}</strong><span>${w.tag}</span></div>
+            <span>${w.category}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderWorks();
+    document.querySelectorAll('#workPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#workPills .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderWorks(btn.dataset.cat);
+      });
+    });
+    document.getElementById('bentoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formToast').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
